@@ -16,9 +16,11 @@
 
 ## About
 
-**Damai Aceh Interaktif** is a web-based interactive learning media that introduces the history of the Aceh peace process — from the conflict era to the signing of the Helsinki Memorandum of Understanding (MoU) on 15 August 2005, and the commemoration of Hari Damai Aceh.
+Aceh, at the northern tip of Sumatra, carries a long and hard history. For nearly three decades, armed conflict between the Indonesian government and the Free Aceh Movement (GAM) shaped daily life in the region. Then, on 26 December 2004, a devastating earthquake and tsunami struck Aceh, claiming more than 160,000 lives and changing everything. In the midst of that grief, both sides returned to the negotiating table — and on **15 August 2005**, in Helsinki, Finland, they signed a Memorandum of Understanding (MoU) that ended the conflict and opened a new chapter of peace, special autonomy, and rebuilding for Aceh.
 
-It was developed as an entry for the **ISLC 2026** competition, Multimedia Learning branch (EC-03).
+Every 15 August is now commemorated as **Hari Damai Aceh** (Aceh Peace Day). For younger generations who did not live through the conflict, that history can feel distant — yet understanding how peace was achieved is part of keeping it alive.
+
+**Damai Aceh Interaktif** is a web-based interactive learning media created to help students and the public explore that story: the roots of the conflict, the turning point of the tsunami, the road to Helsinki, the six key points of the MoU, and the values of dialogue and reconciliation that followed.
 
 ## Features
 
