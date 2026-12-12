@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Damai Aceh Interaktif — Belajar dari MoU Helsinki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Lora:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fdf8ee; --surface:#ffffff; --surface2:#f3ead3; --ink:#1c2420; --muted:#5c665f; --line:#e2d9c3;
+  --green:#0e5a44; --green2:#12805f; --gold:#b9820e; --goldbg:#fdf0d0; --red:#b42318; --redbg:#fdecea; --ok:#0e7a3e; --okbg:#e6f4ea;
+  --radius:18px; --shadow:0 10px 30px rgba(28,36,32,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#101613; --surface:#1a211d; --surface2:#232d27; --ink:#eef2ec; --muted:#a9b5ab; --line:#334139; --green:#3ecf9f; --green2:#3ecf9f; --gold:#e6b84a; --goldbg:#2e2a18; --redbg:#3a1f1c; --okbg:#173324; --shadow:0 10px 30px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+h1,h2,h3{font-family:"Lora",serif;line-height:1.2;margin:0 0 .5rem}
+h1{font-size:clamp(2rem,6vw,3.4rem)}
+h2{font-size:clamp(1.5rem,4vw,2.1rem)}
+h3{font-size:1.15rem}
+p{margin:.4rem 0 1rem}
+a{color:var(--green)}
+button{font:inherit;cursor:pointer;min-height:44px}
+img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+.topbar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;gap:10px;overflow-x:auto;padding:10px 18px;max-width:1120px;margin:0 auto;scrollbar-width:none}
+.topbar-in::-webkit-scrollbar{display:none}
+.brand{font-weight:800;white-space:nowrap;color:var(--green)}
+.navbtn{white-space:nowrap;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:600;font-size:.9rem}
+.navbtn:hover{border-color:var(--green)}
+.hero{padding:28px 0 8px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:center}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}}
+.kicker{letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;font-weight:800;color:var(--gold)}
+.hero-img{border-radius:22px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
+.hero-img img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+.caption{font-size:.82rem;color:var(--muted);margin-top:8px}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{border-radius:999px;padding:12px 20px;font-weight:800;border:2px solid var(--green);background:var(--green);color:#fff;text-decoration:none;display:inline-flex;align-items:center;min-height:48px}
+.btn.ghost{background:transparent;color:var(--green)}
+@media(prefers-color-scheme:dark){.btn{color:#0b1512}.btn.ghost{color:var(--green)}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px;text-align:center}
+.stat b{font-size:1.35rem;color:var(--green);display:block;font-family:"Lora",serif}
+.stat span{font-size:.82rem;color:var(--muted)}
+.progressbox{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin:10px 0 6px}
+.pbar{height:12px;background:var(--surface2);border-radius:99px;overflow:hidden}
+.pfill{height:100%;width:0%;background:var(--green2);transition:width .5s ease;border-radius:99px}
+section{padding:34px 0 6px}
+.sec-head{max-width:720px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(max-width:820px){.grid3,.grid2{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.card .num{width:38px;height:38px;border-radius:50%;background:var(--goldbg);color:var(--gold);display:grid;place-items:center;font-weight:800;margin-bottom:10px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer;min-height:36px;display:flex;align-items:center}
+.timeline{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.tl-btn{border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:10px 16px;font-weight:800}
+.tl-btn.active{border-color:var(--green);background:var(--green);color:#fff}
+@media(prefers-color-scheme:dark){.tl-btn.active{color:#0b1512}}
+.tl-panel{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:14px;padding:20px;min-height:150px}
+.act-tag{display:inline-block;background:var(--goldbg);color:var(--gold);font-weight:800;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:99px;margin-bottom:8px}
+.choice{display:block;width:100%;text-align:left;border:2px solid var(--line);background:var(--surface);border-radius:14px;padding:14px 16px;margin-bottom:10px;font-weight:600;color:var(--ink)}
+.choice:hover{border-color:var(--green)}
+.choice.picked{border-color:var(--gold);background:var(--goldbg)}
+.choice.correct{border-color:var(--ok);background:var(--okbg)}
+.choice.wrong{border-color:var(--red);background:var(--redbg)}
+.feedback{border-radius:12px;padding:14px 16px;margin:12px 0;display:none}
+.feedback.show{display:block}
+.feedback.ok{background:var(--okbg);border:1px solid var(--ok)}
+.feedback.no{background:var(--redbg);border:1px solid var(--red)}
+.scorechip{font-weight:800;color:var(--green)}
+.order-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:14px 0}
+.order-card{position:relative;border:2px solid var(--line);background:var(--surface);border-radius:14px;padding:16px;text-align:left;font-weight:600;color:var(--ink);min-height:96px}
+.order-card .badge{position:absolute;top:-10px;right:-6px;width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;display:none;place-items:center;font-weight:800}
+.order-card.picked{border-color:var(--green)}
+.order-card.picked .badge{display:grid}
+.statement{font-size:1.08rem;font-weight:700;background:var(--surface2);border-radius:14px;padding:18px;margin:12px 0}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap}
+.btn-fact,.btn-hoax{flex:1;border-radius:14px;padding:14px;font-weight:800;border:2px solid var(--line);background:var(--surface);color:var(--ink);min-height:52px}
+.btn-fact:hover{border-color:var(--ok)} .btn-hoax:hover{border-color:var(--red)}
+.quiz-q{margin-bottom:26px}
+.quiz-q h3{font-family:"Plus Jakarta Sans",sans-serif;font-size:1.02rem}
+.resultbox{background:var(--surface);border:2px solid var(--green);border-radius:var(--radius);padding:22px;text-align:center;display:none}
+.resultbox.show{display:block}
+.resultbox .big{font-size:2.6rem;font-family:"Lora",serif;color:var(--green);font-weight:700}
+textarea{width:100%;border:2px solid var(--line);border-radius:14px;padding:14px;font:inherit;background:var(--surface);color:var(--ink);min-height:110px}
+.small{font-size:.88rem;color:var(--muted)}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0 40px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <span class="brand">🕊️ Damai Aceh Interaktif</span>
+  <button class="navbtn" onclick="go('tujuan')">Tujuan</button>
+  <button class="navbtn" onclick="go('materi')">Materi</button>
+  <button class="navbtn" onclick="go('linimasa')">Linimasa</button>
+  <button class="navbtn" onclick="go('aktivitas1')">Aktivitas 1</button>
+  <button class="navbtn" onclick="go('aktivitas2')">Aktivitas 2</button>
+  <button class="navbtn" onclick="go('aktivitas3')">Aktivitas 3</button>
+  <button class="navbtn" onclick="go('evaluasi')">Evaluasi</button>
+</div></header>
+
+<main class="wrap">
+  <!-- HERO -->
+  <div class="hero" id="beranda">
+    <div class="hero-grid">
+      <div>
+        <p class="kicker">Media Belajar Interaktif • Sejarah &amp; PPKn • ISLC 2026 EC-03</p>
+        <h1>Damai Aceh Interaktif: Belajar dari MoU Helsinki</h1>
+        <p>Pada <strong>15 Agustus 2005</strong>, Pemerintah Republik Indonesia dan Gerakan Aceh Merdeka (GAM) menandatangani Nota Kesepahaman (MoU) di Helsinki, Finlandia. Peristiwa itu mengakhiri konflik bersenjata hampir tiga dekade di Aceh — dan setiap 15 Agustus kini diperingati sebagai <strong>Hari Damai Aceh</strong>. Tahun 2026 menandai <strong>21 tahun</strong> perdamaian itu.</p>
+        <p>Di unit ini kamu tidak hanya membaca. Kamu akan menyusun linimasa, membedakan fakta dari hoaks, berlatih berdialog damai, lalu menguji pemahamanmu.</p>
+        <div class="cta-row">
+          <a class="btn" href="#tujuan">Mulai Belajar ↓</a>
+          <a class="btn ghost" href="#evaluasi">Langsung ke Evaluasi</a>
+        </div>
+      </div>
+      <div>
+        <div class="hero-img"><img src="assets/baiturrahman.jpg" alt="Masjid Raya Baiturrahman di Banda Aceh, ikon Aceh yang menjadi saksi peringatan Hari Damai Aceh"/></div>
+        <p class="caption">Masjid Raya Baiturrahman, Banda Aceh — salah satu lokasi utama peringatan Hari Damai Aceh setiap 15 Agustus.</p>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>15 Agu 2005</b><span>Penandatanganan MoU Helsinki</span></div>
+      <div class="stat"><b>±29 tahun</b><span>Konflik yang diakhiri (1976–2005)</span></div>
+      <div class="stat"><b>6 bagian</b><span>Isi pokok MoU Helsinki</span></div>
+      <div class="stat"><b>21 tahun</b><span>Damai Aceh pada 2026</span></div>
+    </div>
+    <div class="progressbox" aria-live="polite">
+      <strong>Kemajuan belajarmu:</strong> <span id="progText">0 dari 6 tahap selesai</span>
+      <div class="pbar" style="margin-top:8px"><div class="pfill" id="pfill"></div></div>
+      <p class="small" style="margin:6px 0 0">Selesaikan Materi, Linimasa, Aktivitas 1–3, dan Evaluasi untuk menuntaskan unit ini.</p>
+    </div>
+  </div>
+
+  <!-- TUJUAN -->
+  <section id="tujuan">
+    <div class="sec-head"><p class="kicker">Capaian Pembelajaran</p><h2>Setelah unit ini, kamu mampu…</h2></div>
+    <div class="grid3">
+      <div class="card"><div class="num">1</div><h3>Menjelaskan latar belakang</h3><p>Menguraikan akar konflik Aceh, peran bencana tsunami 2004, dan jalan perundingan menuju Helsinki.</p></div>
+      <div class="card"><div class="num">2</div><h3>Menganalisis isi MoU</h3><p>Mengidentifikasi enam isi pokok MoU Helsinki dan tindak lanjutnya melalui UU No. 11 Tahun 2006 tentang Pemerintahan Aceh.</p></div>
+      <div class="card"><div class="num">3</div><h3>Menerapkan nilai damai</h3><p>Membedakan fakta dari hoaks tentang perdamaian dan memilih respons dialog yang damai dalam situasi sehari-hari.</p></div>
+    </div>
+    <p class="small">Sasaran: siswa SMA/MA kelas X–XII (Fase E–F) dan pembelajar umum. Perkiraan waktu: 35–45 menit. Setiap aktivitas terhubung ke capaian di atas dan diuji kembali di Evaluasi.</p>
+  </section>
+
+  <!-- MATERI -->
+  <section id="materi">
+    <div class="sec-head"><p class="kicker">Materi Inti</p><h2>Dari konflik menuju meja perundingan</h2>
+    <p>Konflik Aceh berakar pada ketegangan panjang soal otonomi, keadilan ekonomi, dan identitas. GAM dideklarasikan pada 4 Desember 1976 oleh Hasan di Tiro. Berbagai upaya damai sempat gagal, termasuk Jeda Kemanusiaan (2000) dan Perjanjian Penghentian Permusuhan/CoHA (2002) yang runtuh pada 2003.</p>
+    <p>Bencana gempa dan tsunami 26 Desember 2004 mengubah segalanya: lebih dari 160 ribu jiwa di Aceh meninggal atau hilang, dan kedua pihak sama-sama terdampak. Bantuan internasional masuk, dan momentum kemanusiaan itu membuka kembali jalan dialog. Perundingan informal difasilitasi <strong>Crisis Management Initiative (CMI)</strong> pimpinan mantan Presiden Finlandia <strong>Martti Ahtisaari</strong>, hingga MoU ditandatangani di Helsinki oleh <strong>Hamid Awaludin</strong> (Menteri Hukum dan HAM, mewakili Pemerintah RI) dan <strong>Malik Mahmud</strong> (mewakili GAM).</p></div>
+
+    <h3 style="margin-top:18px">Enam isi pokok MoU Helsinki — ketuk untuk membuka</h3>
+    <details><summary>1. Penyelenggaraan Pemerintahan di Aceh</summary><p>Aceh memperoleh otonomi khusus dalam Negara Kesatuan Republik Indonesia: kewenangan luas mengatur urusan sendiri kecuali politik luar negeri, pertahanan eksternal, keamanan nasional, moneter-fiskal, kekuasaan kehakiman, dan kebebasan beragama. Aceh juga berhak membentuk partai politik lokal.</p></details>
+    <details><summary>2. Hak Asasi Manusia</summary><p>Pemerintah RI berkomitmen menegakkan HAM di Aceh, termasuk pembentukan Pengadilan HAM dan Komisi Kebenaran dan Rekonsiliasi (KKR) Aceh.</p></details>
+    <details><summary>3. Amnesti dan Reintegrasi</summary><p>Amnesti diberikan kepada anggota GAM, tahanan politik dibebaskan, dan mantan kombatan, tahanan politik, serta masyarakat terdampak konflik mendapat dukungan reintegrasi ke masyarakat.</p></details>
+    <details><summary>4. Pengaturan Keamanan</summary><p>GAM menyerahkan seluruh senjata (840 pucuk) untuk dimusnahkan, dan pasukan TNI non-organik serta polisi non-organik ditarik dari Aceh secara bertahap.</p></details>
+    <details><summary>5. Misi Monitoring Aceh (AMM)</summary><p>Uni Eropa dan negara ASEAN membentuk Aceh Monitoring Mission untuk memantau pelaksanaan MoU — dari penyerahan senjata sampai penarikan pasukan.</p></details>
+    <details><summary>6. Penyelesaian Perselisihan</summary><p>Bila timbul perselisihan dalam pelaksanaan MoU, penyelesaiannya dilakukan melalui dialog dengan fasilitasi pimpinan CMI — bukan dengan kekerasan.</p></details>
+    <p class="small">Tindak lanjut terpenting: <strong>UU No. 11 Tahun 2006 tentang Pemerintahan Aceh (UUPA)</strong>, yang menerjemahkan MoU ke dalam hukum nasional.</p>
+    <button class="btn" onclick="markDone('materi')">✓ Saya sudah membaca materi</button>
+  </section>
+
+  <!-- LINIMASA -->
+  <section id="linimasa">
+    <div class="sec-head"><p class="kicker">Jelajah Linimasa</p><h2>Ketuk tahunnya, baca ceritanya</h2></div>
+    <div class="timeline" id="tlBtns" role="tablist" aria-label="Linimasa Damai Aceh"></div>
+    <div class="tl-panel" id="tlPanel" aria-live="polite"></div>
+    <div style="margin-top:14px"><button class="btn ghost" onclick="markDone('linimasa')">✓ Saya sudah menjelajah linimasa</button></div>
+  </section>
+
+  <!-- AKTIVITAS 1 -->
+  <section id="aktivitas1">
+    <p class="act-tag">Aktivitas 1 • Capaian 1</p>
+    <h2>Susun Linimasa Perdamaian</h2>
+    <p>Ketuk kartu peristiwa <strong>sesuai urutan waktu yang benar</strong>, dari yang paling awal sampai paling akhir. Angka urutan akan muncul di sudut kartu. Salah urut? Ketuk “Ulangi” dan coba lagi.</p>
+    <div class="order-grid" id="orderGrid"></div>
+    <div class="btnrow">
+      <button class="btn" onclick="checkOrder()">Periksa Urutan</button>
+      <button class="btn ghost" onclick="resetOrder()">Ulangi</button>
+    </div>
+    <div class="feedback" id="fbOrder" aria-live="polite"></div>
+  </section>
+
+  <!-- AKTIVITAS 2 -->
+  <section id="aktivitas2">
+    <p class="act-tag">Aktivitas 2 • Capaian 2 &amp; 3</p>
+    <h2>Fakta atau Hoaks?</h2>
+    <p>Informasi keliru tentang perdamaian bisa memicu konflik baru. Baca enam pernyataan berikut satu per satu, lalu putuskan: <strong>Fakta</strong> atau <strong>Hoaks</strong>. Kamu mendapat umpan balik langsung di setiap pernyataan.</p>
+    <p class="scorechip" id="fhProgress">Pernyataan 1 dari 6 • Skor: 0</p>
+    <div class="statement" id="fhStatement"></div>
+    <div class="btnrow">
+      <button class="btn-fact" onclick="answerFH(true)">✓ Fakta</button>
+      <button class="btn-hoax" onclick="answerFH(false)">✕ Hoaks</button>
+    </div>
+    <div class="feedback" id="fbFH" aria-live="polite"></div>
+    <div class="btnrow"><button class="btn" id="fhNext" style="display:none" onclick="nextFH()">Pernyataan Berikutnya →</button></div>
+  </section>
+
+  <!-- AKTIVITAS 3 -->
+  <section id="aktivitas3">
+    <p class="act-tag">Aktivitas 3 • Capaian 3</p>
+    <h2>Simulasi Dialog Damai</h2>
+    <p>Damai bukan hanya urusan perjanjian — ia hidup dalam percakapan sehari-hari. Kamu akan menghadapi <strong>3 situasi</strong>. Pilih respons yang paling menjaga perdamaian, lalu baca akibatnya.</p>
+    <p class="scorechip" id="dlgProgress">Situasi 1 dari 3 • Skor dialog: 0</p>
+    <div class="card" style="box-shadow:none">
+      <h3 id="dlgTitle"></h3>
+      <p id="dlgStory"></p>
+      <div id="dlgChoices"></div>
+      <div class="feedback" id="fbDlg" aria-live="polite"></div>
+      <div class="btnrow"><button class="btn" id="dlgNext" style="display:none" onclick="nextDlg()">Situasi Berikutnya →</button></div>
+    </div>
+  </section>
+
+  <!-- EVALUASI -->
+  <section id="evaluasi">
+    <div class="sec-head"><p class="kicker">Evaluasi • 6 Soal</p><h2>Uji pemahamanmu</h2>
+    <p>Jawab semua soal, lalu ketuk “Lihat Hasil”. Setiap soal dilengkapi umpan balik dan penjelasan — jadi evaluasi ini juga bagian dari belajar, bukan sekadar nilai.</p></div>
+    <div id="quizBox"></div>
+    <div class="btnrow">
+      <button class="btn" onclick="gradeQuiz()">Lihat Hasil Evaluasi</button>
+      <button class="btn ghost" onclick="resetQuiz()">Kerjakan Ulang</button>
+    </div>
+    <div class="feedback" id="fbQuizWarn" aria-live="polite"></div>
+    <div class="resultbox" id="quizResult" aria-live="polite"></div>
+  </section>
+
+  <!-- REFLEKSI & SUMBER -->
+  <section id="refleksi">
+    <div class="sec-head"><p class="kicker">Refleksi</p><h2>Damai dimulai dari siapa?</h2>
+    <p>MoU Helsinki membuktikan konflik puluhan tahun bisa diakhiri dengan dialog. Tuliskan refleksimu: <em>satu hal yang kamu pelajari, dan satu tindakan kecil yang bisa kamu lakukan untuk merawat damai di lingkunganmu.</em></p></div>
+    <label class="sr" for="reflText">Tulis refleksimu</label>
+    <textarea id="reflText" placeholder="Contoh: Saya belajar bahwa… Tindakan kecil saya: sebelum membagikan kabar di grup, saya akan memeriksa kebenarannya dulu."></textarea>
+    <div class="btnrow" style="margin-top:10px">
+      <button class="btn" onclick="copyReflection()">Salin Refleksiku</button>
+      <span class="small" id="copyMsg" aria-live="polite"></span>
+    </div>
+
+    <h3 style="margin-top:26px">Sumber materi</h3>
+    <ul class="small" style="line-height:1.9">
+      <li>Teks Nota Kesepahaman Pemerintah RI–GAM, Helsinki, 15 Agustus 2005.</li>
+      <li>UU No. 11 Tahun 2006 tentang Pemerintahan Aceh.</li>
+      <li>Crisis Management Initiative (CMI) — dokumentasi proses perdamaian Aceh dan Aceh Monitoring Mission.</li>
+      <li>Pemberitaan peringatan Hari Damai Aceh ke-21, 15 Agustus 2026 (InfoAceh; Aspost.id).</li>
+    </ul>
+    <p class="small">Catatan penggunaan: media ini dirancang untuk lomba ISLC 2026 cabang EC-03 Multimedia Learning — satu unit pembelajaran, tiga aktivitas interaktif, dan evaluasi enam soal dengan umpan balik. Seluruh aktivitas berjalan langsung di halaman ini tanpa akun dan tanpa koneksi tambahan.</p>
+  </section>
+
+  <footer>
+    <p><strong>Damai Aceh Interaktif</strong> — Belajar dari MoU Helsinki. Merawat damai adalah pekerjaan setiap generasi: <em>“Perdamaian bukan sekadar tidak adanya konflik, tetapi hadirnya keadilan dan saling percaya.”</em></p>
+    <p class="small">Foto: Masjid Raya Baiturrahman, Banda Aceh. Penandatanganan MoU: Helsinki, 15 Agustus 2005.</p>
+    <div class="hero-img" style="max-width:640px"><img src="assets/mou-signing.jpg" alt="Penandatanganan MoU Helsinki antara Pemerintah RI dan GAM pada 15 Agustus 2005"/></div>
+    <p class="caption">Penandatanganan MoU Helsinki, 15 Agustus 2005 — momen yang diperingati sebagai Hari Damai Aceh.</p>
+  </footer>
+</main>
+
+<script>
+function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+
+/* ---------- Progress ---------- */
+var done={materi:false,linimasa:false,act1:false,act2:false,act3:false,eval:false};
+function markDone(k){ if(!done[k]){done[k]=true; renderProgress();} }
+function renderProgress(){
+  var keys=['materi','linimasa','act1','act2','act3','eval'];
+  var n=keys.filter(function(k){return done[k]}).length;
+  // 5 tahap tampil: materi+linimasa digabung tampil sebagai hitungan tahap terpisah tetap informatif
+  document.getElementById('progText').textContent = n+' dari 6 tahap selesai';
+  document.getElementById('pfill').style.width = Math.round(n/6*100)+'%';
+}
+
+/* ---------- Linimasa ---------- */
+var TL=[
+ {y:'1976',t:'Awal konflik',d:'Hasan di Tiro mendeklarasikan Gerakan Aceh Merdeka (GAM) pada 4 Desember 1976. Ketegangan soal otonomi, keadilan pengelolaan sumber daya, dan identitas menjadi akar konflik bersenjata yang berlangsung hampir tiga dekade.'},
+ {y:'2000–2003',t:'Upaya damai yang gagal',d:'Jeda Kemanusiaan (2000) dan Perjanjian Penghentian Permusuhan/CoHA di Jenewa (Desember 2002) sempat menurunkan kekerasan, tetapi runtuh pada Mei 2003. Aceh kembali berstatus darurat militer. Pelajarannya: damai butuh kepercayaan dan jaminan pelaksanaan, bukan sekadar tanda tangan.'},
+ {y:'2004',t:'Tsunami mengubah segalanya',d:'Gempa dan tsunami 26 Desember 2004 menewaskan dan menghilangkan lebih dari 160 ribu jiwa di Aceh. Kedua pihak yang berkonflik sama-sama menjadi korban dan bahu-membahu dalam pemulihan — membuka ruang kemanusiaan untuk berdialog kembali.'},
+ {y:'2005',t:'MoU Helsinki ditandatangani',d:'Setelah lima putaran perundingan yang difasilitasi CMI pimpinan Martti Ahtisaari, MoU ditandatangani di Helsinki pada 15 Agustus 2005 oleh Hamid Awaludin (Pemerintah RI) dan Malik Mahmud (GAM). Tanggal ini kini diperingati sebagai Hari Damai Aceh.'},
+ {y:'2005–2006',t:'Senjata dimusnahkan, hukum lahir',d:'GAM menyerahkan 840 pucuk senjata untuk dimusnahkan di bawah pemantauan Aceh Monitoring Mission, sementara TNI dan polisi non-organik ditarik bertahap. Pada 2006, MoU diterjemahkan menjadi UU No. 11 Tahun 2006 tentang Pemerintahan Aceh.'},
+ {y:'2026',t:'21 tahun merawat damai',d:'15 Agustus 2026: Aceh memperingati 21 tahun perdamaian. Tantangan bergeser — dari menghentikan kekerasan menjadi merawat keadilan, kesejahteraan, dan kepercayaan, termasuk melawan hoaks yang bisa memecah kembali masyarakat.'}
+];
+var tlBtns=document.getElementById('tlBtns'), tlPanel=document.getElementById('tlPanel');
+TL.forEach(function(item,i){
+  var b=document.createElement('button'); b.className='tl-btn'; b.textContent=item.y; b.setAttribute('role','tab');
+  b.onclick=function(){ showTL(i); }; tlBtns.appendChild(b);
+});
+function showTL(i){
+  var btns=tlBtns.querySelectorAll('.tl-btn'); btns.forEach(function(b,j){b.classList.toggle('active',j===i)});
+  tlPanel.innerHTML='<h3>'+TL[i].y+' — '+TL[i].t+'</h3><p>'+TL[i].d+'</p>';
+}
+showTL(3);
+
+/* ---------- Aktivitas 1: Susun Linimasa ---------- */
+var EVENTS=[
+ {id:'gam', label:'GAM dideklarasikan oleh Hasan di Tiro', year:'1976'},
+ {id:'coha', label:'Perjanjian CoHA ditandatangani di Jenewa, lalu runtuh', year:'2002–2003'},
+ {id:'tsunami', label:'Gempa & tsunami dahsyat melanda Aceh', year:'26 Des 2004'},
+ {id:'mou', label:'MoU Helsinki ditandatangani RI–GAM', year:'15 Agu 2005'},
+ {id:'uupa', label:'UU Pemerintahan Aceh (UUPA) disahkan', year:'2006'}
+];
+var SHUFFLE=[2,0,4,1,3];
+var picked=[];
+var og=document.getElementById('orderGrid');
+SHUFFLE.forEach(function(idx){
+  var e=EVENTS[idx];
+  var b=document.createElement('button'); b.className='order-card'; b.dataset.id=e.id;
+  b.innerHTML=e.label+'<span class="badge"></span>';
+  b.onclick=function(){ pickOrder(b,e.id); };
+  og.appendChild(b);
+});
+function pickOrder(btn,id){
+  var i=picked.indexOf(id);
+  if(i>=0){ picked.splice(i,1); } else { picked.push(id); }
+  refreshOrder();
+}
+function refreshOrder(){
+  og.querySelectorAll('.order-card').forEach(function(c){
+    var i=picked.indexOf(c.dataset.id);
+    c.classList.toggle('picked', i>=0);
+    c.querySelector('.badge').textContent = i>=0 ? (i+1) : '';
+  });
+}
+function checkOrder(){
+  var fb=document.getElementById('fbOrder');
+  if(picked.length<EVENTS.length){ fb.className='feedback show no'; fb.innerHTML='<strong>Belum lengkap.</strong> Kamu baru memilih '+picked.length+' dari 5 peristiwa. Ketuk semua kartu sesuai urutan waktunya.'; return; }
+  var correct = EVENTS.every(function(e,i){return picked[i]===e.id});
+  if(correct){ fb.className='feedback show ok'; fb.innerHTML='<strong>🎉 Tepat sekali!</strong> Urutanmu benar: 1976 GAM dideklarasikan → 2002–2003 CoHA → 2004 tsunami → 2005 MoU Helsinki → 2006 UUPA. Kamu sudah menguasai alur besar perjalanan damai Aceh (Capaian 1).'; markDone('act1'); }
+  else{
+    var firstWrong=picked.findIndex(function(id,i){return id!==EVENTS[i].id});
+    var rightEvent=EVENTS[firstWrong];
+    fb.className='feedback show no'; fb.innerHTML='<strong>Hampir!</strong> Urutan ke-'+(firstWrong+1)+' belum tepat. Petunjuk: posisi itu seharusnya peristiwa tahun <strong>'+rightEvent.year+'</strong>. Periksa lagi kartu-kartumu, lalu coba kembali.'; 
+  }
+}
+function resetOrder(){ picked=[]; refreshOrder(); var fb=document.getElementById('fbOrder'); fb.className='feedback'; fb.innerHTML=''; }
+
+/* ---------- Aktivitas 2: Fakta / Hoaks ---------- */
+var FH=[
+ {s:'MoU Helsinki ditandatangani pada 15 Agustus 2005 di Helsinki, Finlandia.', fact:true, why:'Benar. Penandatanganan dilakukan Hamid Awaludin (Pemerintah RI) dan Malik Mahmud (GAM), difasilitasi CMI pimpinan Martti Ahtisaari.'},
+ {s:'MoU Helsinki menjadikan Aceh negara merdeka yang terpisah dari Indonesia.', fact:false, why:'Hoaks. MoU justru menegaskan Aceh berotonomi khusus di dalam Negara Kesatuan Republik Indonesia. GAM menerima kerangka NKRI, dan sebagai gantinya Aceh mendapat kewenangan luas serta partai politik lokal.'},
+ {s:'Setelah MoU, GAM menyerahkan 840 pucuk senjata untuk dimusnahkan dan TNI non-organik ditarik dari Aceh.', fact:true, why:'Benar. Proses itu dipantau Aceh Monitoring Mission (AMM) dari Uni Eropa dan ASEAN pada 2005–2006.'},
+ {s:'Hari Damai Aceh diperingati setiap tanggal 15 Desember.', fact:false, why:'Hoaks. Hari Damai Aceh diperingati setiap 15 Agustus — tanggal penandatanganan MoU Helsinki. 15 Desember bukan tanggal peringatannya.'},
+ {s:'UU No. 11 Tahun 2006 tentang Pemerintahan Aceh adalah tindak lanjut hukum dari MoU Helsinki.', fact:true, why:'Benar. UUPA menerjemahkan kesepakatan Helsinki ke dalam undang-undang nasional, termasuk soal otonomi khusus dan partai lokal.'},
+ {s:'Martti Ahtisaari, mediator perdamaian Aceh, adalah mantan Presiden Finlandia.', fact:true, why:'Benar. Ahtisaari memimpin Crisis Management Initiative (CMI) yang memfasilitasi perundingan. Ia kemudian menerima Nobel Perdamaian pada 2008.'}
+];
+var fhIdx=0, fhScore=0, fhAnswered=false;
+function renderFH(){
+  document.getElementById('fhProgress').textContent='Pernyataan '+(fhIdx+1)+' dari 6 • Skor: '+fhScore;
+  document.getElementById('fhStatement').textContent='“'+FH[fhIdx].s+'”';
+  document.getElementById('fbFH').className='feedback'; document.getElementById('fbFH').innerHTML='';
+  document.getElementById('fhNext').style.display='none'; fhAnswered=false;
+}
+function answerFH(sayFact){
+  if(fhAnswered) return; fhAnswered=true;
+  var item=FH[fhIdx], fb=document.getElementById('fbFH'), right=(sayFact===item.fact);
+  if(right) fhScore++;
+  fb.className='feedback show '+(right?'ok':'no');
+  fb.innerHTML=(right?'<strong>✓ Tepat!</strong> ':'<strong>✕ Kurang tepat.</strong> Pernyataan ini adalah <strong>'+(item.fact?'Fakta':'Hoaks')+'</strong>. ')+item.why;
+  document.getElementById('fhProgress').textContent='Pernyataan '+(fhIdx+1)+' dari 6 • Skor: '+fhScore;
+  var nx=document.getElementById('fhNext'); nx.style.display='inline-flex';
+  nx.textContent = fhIdx===FH.length-1 ? 'Lihat Hasil Akhir →' : 'Pernyataan Berikutnya →';
+}
+function nextFH(){
+  if(fhIdx<FH.length-1){ fhIdx++; renderFH(); }
+  else{
+    var fb=document.getElementById('fbFH'); fb.className='feedback show ok';
+    fb.innerHTML='<strong>Selesai!</strong> Skormu '+fhScore+' dari 6. '+(fhScore>=5?'Kemampuanmu memilah informasi sangat baik — inilah keterampilan kunci merawat damai di era media sosial.':fhScore>=3?'Cukup baik. Ingat rumusnya: periksa tanggal, tempat, dan isi kesepakatan sebelum memercayai kabar tentang perdamaian.':'Jangan menyerah — baca kembali Materi dan Linimasa, lalu coba lagi. Memeriksa kabar sebelum membagikannya adalah tindakan damai yang nyata.');
+    document.getElementById('fhNext').style.display='none'; markDone('act2');
+  }
+}
+renderFH();
+
+/* ---------- Aktivitas 3: Simulasi Dialog ---------- */
+var DLG=[
+ {title:'Situasi 1 — Grup chat kelas', story:'Menjelang peringatan Hari Damai Aceh, seorang teman membagikan pesan berantai: “Katanya peringatan tahun ini dilarang, Aceh mau pisah lagi!” Pesan itu tanpa sumber jelas dan mulai membuat grup panik. Apa responsmu?',
+  choices:[
+   {t:'Membalas dengan marah dan menyebut pengirimnya pembohong di depan semua orang.', pts:0, fb:'Respons ini bisa memicu konflik baru. Menyerang orangnya — bukan memeriksa kabarnya — membuat pengirim defensif dan grup makin panas.'},
+   {t:'Ikut meneruskan pesan itu supaya teman lain juga waspada.', pts:0, fb:'Meneruskan kabar tanpa sumber adalah cara hoaks menyebar. Dalam sejarah Aceh, kabar tak terverifikasi pernah memperkeruh suasana menjelang momen penting.'},
+   {t:'Menjawab tenang: meminta sumbernya, memeriksa pemberitaan resmi peringatan Hari Damai Aceh, lalu membagikan hasil periksa faktanya ke grup.', pts:2, fb:'Tepat. Kamu menenangkan suasana, memeriksa fakta (tabayyun), dan memberi grup informasi yang bisa dipertanggungjawabkan — persis semangat penyelesaian perselisihan lewat dialog dalam MoU.'}
+  ]},
+ {title:'Situasi 2 — Musyawarah warga', story:'Dalam musyawarah dusun, dua kelompok warga berbeda pendapat tajam soal penggunaan dana kegiatan peringatan Hari Damai. Suara mulai meninggi dan salah satu pihak mengancam walk out. Sebagai peserta muda, apa yang kamu lakukan?',
+  choices:[
+   {t:'Diam saja — urusan orang tua, bukan urusan anak muda.', pts:1, fb:'Tidak memperkeruh itu baik, tetapi damai yang dirawat butuh partisipasi. Ada langkah yang lebih aktif dan tetap sopan.'},
+   {t:'Mengusulkan jeda sejenak, merangkum titik sepakat kedua pihak, dan menyarankan keputusan diambil setelah semua pihak didengar.', pts:2, fb:'Tepat. Kamu berperan seperti mediator: memberi jeda, menemukan titik temu, dan memastikan semua suara didengar — pola yang sama dipakai CMI saat memfasilitasi perundingan Helsinki.'},
+   {t:'Mendukung kelompok yang paling keras suaranya supaya musyawarah cepat selesai.', pts:0, fb:'Keputusan yang lahir dari tekanan biasanya menyisakan kekecewaan dan konflik laten. Damai yang awet lahir dari kesepakatan yang didengar semua pihak.'}
+  ]},
+ {title:'Situasi 3 — Komentar di media sosial', story:'Di kolom komentar unggahan tentang Hari Damai Aceh, seseorang menulis komentar provokatif yang menyinggung kelompok tertentu. Kamu ingin menanggapi. Pilihan terbaikmu?',
+  choices:[
+   {t:'Membalas dengan hinaan yang lebih pedas supaya ia kapok.', pts:0, fb:'Balasan pedas hampir selalu memperpanjang konflik dan bisa berujung pelanggaran UU ITE. Komentar seperti ini juga yang membuat ruang digital terasa tidak aman.'},
+   {t:'Tidak membalas hinaan; menulis tanggapan yang mengajak berdiskusi dengan data — misalnya mengingatkan bahwa MoU 2005 adalah kesepakatan bersama yang menguntungkan semua pihak — dan melaporkan komentar yang melanggar aturan platform.', pts:2, fb:'Tepat. Kamu menjaga martabat diskusi, menghadirkan fakta, dan memakai jalur resmi platform. Inilah literasi damai: tegas pada masalah, santun pada orang.'},
+   {t:'Menghapus akun media sosialmu selamanya.', pts:1, fb:'Menjaga diri itu sah, tetapi ruang publik digital tetap butuh suara-suara yang menenangkan. Menanggapi dengan fakta dan santun memberi contoh bagi pembaca lain.'}
+  ]}
+];
+var dlgIdx=0, dlgScore=0, dlgAnswered=false;
+function renderDlg(){
+  var d=DLG[dlgIdx];
+  document.getElementById('dlgProgress').textContent='Situasi '+(dlgIdx+1)+' dari 3 • Skor dialog: '+dlgScore;
+  document.getElementById('dlgTitle').textContent=d.title;
+  document.getElementById('dlgStory').textContent=d.story;
+  var box=document.getElementById('dlgChoices'); box.innerHTML='';
+  d.choices.forEach(function(c){
+    var b=document.createElement('button'); b.className='choice'; b.textContent=c.t;
+    b.onclick=function(){ pickDlg(b,c,box); }; box.appendChild(b);
+  });
+  document.getElementById('fbDlg').className='feedback'; document.getElementById('fbDlg').innerHTML='';
+  document.getElementById('dlgNext').style.display='none'; dlgAnswered=false;
+}
+function pickDlg(btn,c,box){
+  if(dlgAnswered) return; dlgAnswered=true; dlgScore+=c.pts;
+  box.querySelectorAll('.choice').forEach(function(x){x.classList.remove('picked')});
+  btn.classList.add('picked'); btn.classList.add(c.pts===2?'correct':(c.pts===0?'wrong':''));
+  var fb=document.getElementById('fbDlg'); fb.className='feedback show '+(c.pts===2?'ok':(c.pts===1?'ok':'no'));
+  fb.innerHTML='<strong>'+(c.pts===2?'Pilihan terbaik (+2)':c.pts===1?'Cukup baik (+1)':'Kurang tepat (+0)')+'.</strong> '+c.fb;
+  document.getElementById('dlgProgress').textContent='Situasi '+(dlgIdx+1)+' dari 3 • Skor dialog: '+dlgScore;
+  var nx=document.getElementById('dlgNext'); nx.style.display='inline-flex';
+  nx.textContent= dlgIdx===DLG.length-1 ? 'Lihat Hasil Simulasi →' : 'Situasi Berikutnya →';
+}
+function nextDlg(){
+  if(dlgIdx<DLG.length-1){ dlgIdx++; renderDlg(); }
+  else{
+    var fb=document.getElementById('fbDlg'); fb.className='feedback show ok';
+    fb.innerHTML='<strong>Simulasi selesai!</strong> Skor dialogmu '+dlgScore+' dari 6. '+(dlgScore>=6?'Luar biasa — kamu berpikir seperti juru damai: tenang, berbasis fakta, dan menghargai semua pihak.':dlgScore>=4?'Bagus. Ingat tiga kunci dialog damai: tenangkan suasana, periksa fakta, dengarkan semua pihak.':'Tidak apa-apa — berdialog damai adalah keterampilan yang dilatih. Baca kembali umpan balik tiap situasi dan coba lagi.');
+    document.getElementById('dlgNext').style.display='none'; markDone('act3');
+  }
+}
+renderDlg();
+
+/* ---------- Evaluasi ---------- */
+var QUIZ=[
+ {q:'MoU Helsinki ditandatangani pada tanggal…', opts:['15 Agustus 2005','26 Desember 2004','4 Desember 1976','17 Agustus 2005'], a:0, why:'MoU Helsinki ditandatangani 15 Agustus 2005 — tanggal yang kini diperingati sebagai Hari Damai Aceh.'},
+ {q:'Siapa mediator utama perundingan damai Aceh di Helsinki?', opts:['Ban Ki-moon dari PBB','Martti Ahtisaari dari CMI','Kofi Annan dari PBB','Jusuf Kalla sebagai mediator tunggal'], a:1, why:'Perundingan difasilitasi Crisis Management Initiative (CMI) pimpinan mantan Presiden Finlandia, Martti Ahtisaari.'},
+ {q:'Pernyataan yang BENAR tentang isi MoU Helsinki adalah…', opts:['Aceh menjadi negara merdeka di luar NKRI','Aceh mendapat otonomi khusus di dalam NKRI, termasuk hak membentuk partai politik lokal','GAM tetap mempertahankan seluruh senjatanya','Tidak ada amnesti bagi anggota GAM'], a:1, why:'Inti MoU adalah otonomi khusus dalam NKRI — bukan kemerdekaan. GAM menyerahkan senjata, dan amnesti justru diberikan.'},
+ {q:'Peristiwa yang membuka momentum baru menuju perdamaian Aceh pada akhir 2004 adalah…', opts:['Disahkannya UUPA','Pemilu pertama Aceh','Gempa dan tsunami 26 Desember 2004','Pembentukan Aceh Monitoring Mission'], a:2, why:'Tsunami 2004 membuat kedua pihak sama-sama terdampak dan membuka ruang kemanusiaan untuk kembali berdialog. AMM dan UUPA lahir setelah MoU.'},
+ {q:'Tindak lanjut hukum terpenting dari MoU Helsinki di Indonesia adalah…', opts:['UU No. 11 Tahun 2006 tentang Pemerintahan Aceh','UU No. 23 Tahun 2014 tentang Pemerintahan Daerah','Perjanjian CoHA 2002','Jeda Kemanusiaan 2000'], a:0, why:'UUPA (2006) menerjemahkan MoU Helsinki ke dalam hukum nasional. CoHA dan Jeda Kemanusiaan adalah upaya damai sebelumnya yang gagal.'},
+ {q:'Seorang siswa menerima pesan berantai tak bersumber yang mengklaim “peringatan Hari Damai Aceh dilarang tahun ini”. Sikap yang paling sesuai nilai perdamaian adalah…', opts:['Segera meneruskannya agar semua waspada','Membalas dengan emosi kepada pengirimnya','Memeriksa kebenarannya ke sumber resmi sebelum percaya atau membagikan','Mengabaikan semua berita tentang Aceh'], a:2, why:'Memeriksa fakta sebelum membagikan kabar mencegah hoaks memicu kecemasan dan konflik — bagian nyata dari merawat damai.'}
+];
+var quizBox=document.getElementById('quizBox');
+function buildQuiz(){
+  quizBox.innerHTML='';
+  QUIZ.forEach(function(item,qi){
+    var div=document.createElement('div'); div.className='quiz-q';
+    var h=document.createElement('h3'); h.textContent=(qi+1)+'. '+item.q; div.appendChild(h);
+    item.opts.forEach(function(opt,oi){
+      var b=document.createElement('button'); b.className='choice'; b.textContent=opt; b.dataset.q=qi; b.dataset.o=oi;
+      b.onclick=function(){
+        quizBox.querySelectorAll('[data-q="'+qi+'"]').forEach(function(x){x.classList.remove('picked')});
+        b.classList.add('picked');
+      };
+      div.appendChild(b);
+    });
+    var fb=document.createElement('div'); fb.className='feedback'; fb.id='qfb'+qi; div.appendChild(fb);
+    quizBox.appendChild(div);
+  });
+}
+buildQuiz();
+function gradeQuiz(){
+  var answered=0, score=0;
+  QUIZ.forEach(function(item,qi){
+    var picked=quizBox.querySelector('[data-q="'+qi+'"].picked');
+    if(picked) answered++;
+  });
+  var warn=document.getElementById('fbQuizWarn');
+  if(answered<QUIZ.length){ warn.className='feedback show no'; warn.innerHTML='<strong>Masih ada soal kosong.</strong> Kamu baru menjawab '+answered+' dari 6 soal. Lengkapi dulu semua soal, ya — setiap soal punya penjelasan yang membantumu belajar.'; return; }
+  warn.className='feedback'; warn.innerHTML='';
+  QUIZ.forEach(function(item,qi){
+    var picked=quizBox.querySelector('[data-q="'+qi+'"].picked');
+    var oi=parseInt(picked.dataset.o,10), right=(oi===item.a);
+    if(right) score++;
+    quizBox.querySelectorAll('[data-q="'+qi+'"]').forEach(function(x){
+      var o=parseInt(x.dataset.o,10);
+      x.classList.remove('correct','wrong');
+      if(o===item.a) x.classList.add('correct');
+      else if(x.classList.contains('picked')) x.classList.add('wrong');
+    });
+    var fb=document.getElementById('qfb'+qi); fb.className='feedback show '+(right?'ok':'no');
+    fb.innerHTML=(right?'<strong>✓ Benar.</strong> ':'<strong>✕ Belum tepat.</strong> Jawaban benar: <strong>'+item.opts[item.a]+'</strong>. ')+item.why;
+  });
+  var pct=Math.round(score/QUIZ.length*100);
+  var res=document.getElementById('quizResult'); res.className='resultbox show';
+  res.innerHTML='<div class="big">'+pct+'</div><p><strong>Skor akhir: '+score+' dari 6 soal benar.</strong></p><p>'+(pct>=85?'Penguasaanmu sangat baik. Kamu siap menjelaskan Damai Aceh dan MoU Helsinki kepada orang lain — lanjutkan dengan menulis refleksi di bawah.':pct>=60?'Bagus, kamu sudah memahami garis besarnya. Baca kembali penjelasan pada soal yang salah, lalu kerjakan ulang untuk memperkuat.':'Tidak apa-apa, ini proses belajar. Kembali ke Materi dan Linimasa, perhatikan tanggal 15 Agustus 2005, peran CMI, dan isi otonomi khusus — lalu coba lagi.')+'</p>';
+  markDone('eval'); res.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function resetQuiz(){ buildQuiz(); document.getElementById('quizResult').className='resultbox'; document.getElementById('fbQuizWarn').className='feedback'; window.scrollTo({top:document.getElementById('evaluasi').offsetTop-70,behavior:'smooth'}); }
+
+/* ---------- Refleksi ---------- */
+function copyReflection(){
+  var t=document.getElementById('reflText').value.trim(), msg=document.getElementById('copyMsg');
+  if(!t){ msg.textContent='Tulis refleksimu dulu, ya.'; return; }
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(function(){msg.textContent='✓ Refleksi tersalin — siap ditempel ke laporan atau presentasimu.';},function(){msg.textContent='Gagal menyalin otomatis; seleksi teksnya dan salin manual.';}); }
+  else{ document.getElementById('reflText').select(); msg.textContent='Teks terseleksi — tekan Ctrl/Cmd + C untuk menyalin.'; }
+}
+renderProgress();
+</script>
+</body>
+</html>
