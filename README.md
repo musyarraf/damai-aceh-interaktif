@@ -4,6 +4,8 @@
 
 🌐 **Live Demo:** https://musyarraf.github.io/damai-aceh-interaktif/
 
+![Damai Aceh Interaktif preview](screenshot.png)
+
 ![Masjid Raya Baiturrahman, Banda Aceh](baiturrahman.jpg)
 
 *Masjid Raya Baiturrahman, Banda Aceh — a central location of the annual Hari Damai Aceh commemoration.*
